@@ -6,20 +6,21 @@ COPY package*.json ./
 COPY server/package*.json ./server/
 COPY client/package*.json ./client/
 
-RUN npm run install-all
+RUN npm install && \
+    cd server && npm install && cd .. && \
+    cd client && npm install && cd ..
 
 COPY . .
 
-RUN npm run build:all
+RUN cd client && npm run build
 
 FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
 COPY server/package*.json ./server/
 
-RUN cd server && npm install --production
+RUN cd server && npm install --production --no-audit --no-fund
 
 COPY --from=builder /app/client/build ./client/build
 COPY server/ ./server/
