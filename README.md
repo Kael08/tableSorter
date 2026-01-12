@@ -36,12 +36,12 @@ git clone <repository-url>
 cd tableSorter
 ```
 
-2. Установите зависимости:
+2. Установите все зависимости одной командой:
 ```bash
 npm run install-all
 ```
 
-Это установит зависимости для корневого проекта, сервера и клиента.
+Эта команда установит зависимости для корневого проекта, сервера и клиента.
 
 ## Запуск
 
@@ -52,35 +52,52 @@ npm run install-all
 npm run dev
 ```
 
-Или запустите отдельно:
+Сервер запустится на порту 5000, клиент на порту 3000.
 
-**Сервер:**
+### Production сборка и запуск
+
+Собрать всё и запустить production версию:
 ```bash
-npm run server
-```
-Сервер запустится на порту 5000 (или на порту, указанном в переменной окружения PORT).
-
-**Клиент:**
-```bash
-npm run client
-```
-Клиент запустится на порту 3000 и автоматически откроется в браузере.
-
-### Production сборка
-
-1. Соберите клиент:
-```bash
-cd client
-npm run build
+npm run build:all
+NODE_ENV=production npm start
 ```
 
-2. Запустите сервер:
+Или по отдельности:
 ```bash
-cd server
-npm start
+npm run build        # Собрать только клиент
+npm run build:server # Установить зависимости сервера
+npm start            # Запустить сервер (раздаёт и API, и статику)
 ```
+
+**Примечание:** На хостинге (Render, Docker) переменная `NODE_ENV=production` устанавливается автоматически через настройки окружения.
+
+### Docker (рекомендуется для production)
+
+**Сборка и запуск через Docker Compose:**
+```bash
+docker-compose up --build
+```
+
+Приложение будет доступно на `http://localhost:5000`
+
+**Или через Docker напрямую:**
+```bash
+docker build -t table-sorter .
+docker run -p 5000:5000 table-sorter
+```
+
+### Доступные скрипты
+
+- `npm run install-all` - Установить все зависимости
+- `npm run dev` - Запустить dev режим (сервер + клиент)
+- `npm run build` - Собрать клиент для production
+- `npm run build:all` - Собрать всё для production
+- `npm start` - Запустить production сервер
+- `npm run start:prod` - Запустить production с NODE_ENV=production
 
 ## Использование
+
+Сервер на порту 5000, клиент на порту 3000
 
 ### Левая панель (Все элементы)
 
@@ -140,11 +157,12 @@ tableSorter/
 
 ## Переменные окружения
 
-Для клиента можно задать:
+Для клиента (только если развёртываете отдельно):
 - `REACT_APP_API_URL` - URL API сервера (по умолчанию: http://localhost:5000/api)
 
 Для сервера:
 - `PORT` - Порт сервера (по умолчанию: 5000)
+- `NODE_ENV` - Режим работы (`production` или `development`)
 
 ## Примечания
 
